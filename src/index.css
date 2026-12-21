@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--theme-bg-app, #f7f5f0);
+  color: var(--theme-text-main, #2c3e2b);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Base Light Tokens and Choice Tokens */
+:root {
+  --surface-canvas: #f7f5f0;
+  --surface-device: #fbfaf5;
+  --surface-card: #ffffff;
+  --surface-card-subtle: #fffdf9;
+  --surface-box-inner: #f8f6f0;
+  --surface-chip: #f1ede4;
+
+  --text-primary: #2c3e2b;
+  --text-secondary: #5a6a59;
+  --text-muted: #7e8c7d;
+  --text-caption: #aba595;
+
+  --choice-mine-bg: #f6f9fc;
+  --choice-mine-border: #d0e0f0;
+  --choice-mine-text: #3d658c;
+
+  --choice-notmine-bg: #fcfaf5;
+  --choice-notmine-border: #e8e0d4;
+  --choice-notmine-text: #6e604f;
+
+  --choice-unsure-bg: #f5f2eb;
+  --choice-unsure-text: #7e8c7d;
+
+  --border-subtle: #f1ede4;
+  --border-medium: #edeae1;
+
+  --action-confirm: #8ba88f;
+  --action-danger: #d98a6c;
+  --action-danger-bg: #fbf0eb;
+}
+
+/* Named Color Token System & Anti-Dark-Fill Guard */
+:root {
+  /* Default Coastal Mist Tokens */
+  --color-surface-base: #ededec;
+  --color-surface-card: #ededec;
+  --color-surface-card-warm: #d8c6b1;
+  --color-surface-selected: #8DBFB7;
+  --color-surface-selected-text: #152e45;
+  --color-surface-outline-bg: #ededec;
+  --color-surface-outline-border: #96b3b4;
+  --color-surface-unselected: #96b3b4;
+  --color-surface-unselected-bg: #ededec;
+  --color-surface-unselected-border: #96b3b4;
+  --color-surface-control-bg: #ededec;
+  --color-surface-control-border: #96b3b4;
+  --color-surface-control-disabled: #bab0b1;
+  --color-surface-highlight: #f4d7cd;
+  --color-surface-highlight-text: #152e45;
+  --color-surface-dark-bg: #152e45;
+  --color-surface-dark-accent: #EBB2A3;
+  --color-surface-dark-text: #ededec;
+  --color-surface-dark-body: #f4d7cd;
+  --color-text-heading: #152e45;
+  --color-text-body: #C97A3D;
+  --color-text-body-on-dark: #f4d7cd;
+  --color-heart-fill: #EBB2A3;
+  --color-accent-action: #5b7a93;
+  --color-accent-action-hover: #152e45;
+  --color-accent-action-text: #ededec;
+  --color-accent-destructive: #B5524A;
+  --color-accent-destructive-text: #ededec;
+
+  /* Aliases without prefix */
+  --surface-base: var(--color-surface-base);
+  --surface-card: var(--color-surface-card);
+  --surface-card-warm: var(--color-surface-card-warm);
+  --surface-selected: var(--color-surface-selected);
+  --surface-selected-text: var(--color-surface-selected-text);
+  --surface-outline: var(--color-surface-outline-border);
+  --surface-outline-bg: var(--color-surface-outline-bg);
+  --surface-outline-border: var(--color-surface-outline-border);
+  --surface-unselected: var(--color-surface-unselected-border);
+  --surface-unselected-bg: var(--color-surface-unselected-bg);
+  --surface-unselected-border: var(--color-surface-unselected-border);
+  --surface-control: var(--color-surface-control-border);
+  --surface-control-bg: var(--color-surface-control-bg);
+  --surface-control-border: var(--color-surface-control-border);
+  --surface-control-disabled: var(--color-surface-control-disabled);
+  --surface-highlight: var(--color-surface-highlight);
+  --surface-highlight-text: var(--color-surface-highlight-text);
+  --surface-dark-exception: var(--color-surface-dark-bg);
+  --surface-dark-bg: var(--color-surface-dark-bg);
+  --surface-dark-accent: var(--color-surface-dark-accent);
+  --surface-dark-text: var(--color-surface-dark-text);
+  --surface-dark-body: var(--color-surface-dark-body);
+  --text-heading: var(--color-text-heading);
+  --text-body: var(--color-text-body);
+  --text-body-on-dark: var(--color-text-body-on-dark);
+  --heart-fill: var(--color-heart-fill);
+  --accent-action: var(--color-accent-action);
+  --accent-action-hover: var(--color-accent-action-hover);
+  --accent-action-text: var(--color-accent-action-text);
+  --accent-destructive: var(--color-accent-destructive);
+  --accent-destructive-text: var(--color-accent-destructive-text);
+}
+
+/* Dynamic Theme Variable Mapping */
+.theme-customized {
+  background-color: var(--color-surface-base, var(--theme-bg-app)) !important;
+  color: var(--color-text-heading, var(--theme-text-main)) !important;
+}
+
+.theme-customized .device-container {
+  background-color: var(--color-surface-card, var(--theme-bg-device)) !important;
+  border-color: var(--color-surface-outline-border, var(--theme-border)) !important;
+}
+
+/* Base Headings & Body Text */
+.theme-customized h1,
+.theme-customized h2,
+.theme-customized h3,
+.theme-customized h4,
+.theme-customized h5,
+.theme-customized h6,
+.theme-customized .font-bold:not([data-nightmare="true"] *):not(.badge-highlight):not(.btn-primary-action):not(.text-body),
+.theme-customized .font-extrabold:not([data-nightmare="true"] *):not(.badge-highlight):not(.btn-primary-action):not(.text-body) {
+  color: var(--color-text-heading) !important;
+}
+
+/* Body Text token (#C97A3D amber on light surfaces) */
+.theme-customized p:not([data-nightmare="true"] *):not(.btn-primary-action *):not(.badge-highlight *):not(.text-heading),
+.theme-customized span.text-body,
+.theme-customized p.text-body,
+.theme-customized .token-text-body {
+  color: var(--color-text-body);
+}
+
+/* Standardizing outlines/borders across themes */
+.theme-customized .border-\[\#edeae1\],
+.theme-customized .border-\[\#f1ede4\],
+.theme-customized .border-\[\#e0edec\],
+.theme-customized .border-\[\#d3e3d6\],
+.theme-customized .border-\[\#d6e2d8\],
+.theme-customized .border-stone-200,
+.theme-customized .border-stone-300 {
+  border-color: var(--color-surface-outline-border) !important;
+}
+
+/* Primary text overrides: replace old hardcoded near-blacks with textHeading */
+.theme-customized .text-\[\#2c3e2b\],
+.theme-customized .text-\[\#1e3332\],
+.theme-customized .text-stone-800,
+.theme-customized .text-stone-900 {
+  color: var(--color-text-heading) !important;
+}
+
+/* Muted / secondary text overrides: use textBody token */
+.theme-customized .text-\[\#5a6a59\],
+.theme-customized .text-\[\#7e8c7d\],
+.theme-customized .text-\[\#466160\],
+.theme-customized .text-\[\#aba595\],
+.theme-customized .text-stone-500,
+.theme-customized .text-stone-400 {
+  color: var(--color-text-body) !important;
+}
+
+/* =========================================================================
+   Anti-Dark-Fill Guard & Button Fix:
+   In every Vibe, exactly two tones are allowed to be a dark fill:
+   the button tone (accent-action) and the darkest/heading tone.
+   Outside of Nightmare tab, every card/component defaults to surface-card
+   or surface-outline. Never default to black or near-black.
+   ========================================================================= */
+.theme-customized .bg-\[\#110907\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#120a08\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#1c1210\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#1e1412\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#1f1513\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#221614\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#251816\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#2a1d1b\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#2d1e1b\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#32201d\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-\[\#3a2825\]:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-black:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-stone-950:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-stone-900:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-stone-800:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-neutral-950:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-neutral-900:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-zinc-950:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-zinc-900:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-gray-950:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-gray-900:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-slate-950:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button),
+.theme-customized .bg-slate-900:not([data-nightmare="true"]):not([data-nightmare="true"] *):not(button) {
+  background-color: var(--color-surface-card) !important;
+  color: var(--color-text-heading) !important;
+  border-color: var(--color-surface-outline-border) !important;
+}
+
+/* Primary Action Buttons (Add, Save, Send to Open Loops, Set Up, etc.) */
+.theme-customized .bg-\[\#8ba88f\],
+.theme-customized .bg-\[\#5A7D9A\],
+.theme-customized .bg-\[\#5a7d9a\],
+.theme-customized .bg-\[\#5b7a93\],
+.theme-customized .bg-\[\#6E8B74\],
+.theme-customized .bg-\[\#6e8b74\],
+.theme-customized .bg-\[\#6B4FA0\],
+.theme-customized .bg-\[\#6b4fa0\],
+.theme-customized .bg-emerald-600,
+.theme-customized .bg-emerald-500,
+.theme-customized .bg-green-600,
+.theme-customized .btn-primary-action,
+.theme-customized button.bg-\[\#2c3e2b\],
+.theme-customized button.bg-stone-900,
+.theme-customized button.bg-stone-800,
+.theme-customized button.bg-\[\#c27052\]:not([data-nightmare="true"] *),
+.theme-customized button.bg-\[\#d98a6c\]:not([data-nightmare="true"] *) {
+  background-color: var(--color-accent-action) !important;
+  color: var(--color-accent-action-text) !important;
+  border-color: transparent !important;
+}
+
+.theme-customized .bg-\[\#8ba88f\]:hover,
+.theme-customized .bg-\[\#5A7D9A\]:hover,
+.theme-customized .bg-\[\#5a7d9a\]:hover,
+.theme-customized .bg-\[\#5b7a93\]:hover,
+.theme-customized .bg-\[\#6E8B74\]:hover,
+.theme-customized .bg-\[\#6e8b74\]:hover,
+.theme-customized .bg-\[\#6B4FA0\]:hover,
+.theme-customized .btn-primary-action:hover,
+.theme-customized button.bg-\[\#2c3e2b\]:hover,
+.theme-customized button.bg-\[\#c27052\]:hover:not([data-nightmare="true"] *),
+.theme-customized button.bg-\[\#d98a6c\]:hover:not([data-nightmare="true"] *) {
+  background-color: var(--color-accent-action-hover) !important;
+  color: var(--color-accent-action-text) !important;
+  filter: none !important;
+}
+
+/* Destructive Action Buttons (Delete, Clear All, Remove) */
+.theme-customized .bg-rose-600,
+.theme-customized .bg-rose-700,
+.theme-customized .bg-red-600,
+.theme-customized .bg-red-700,
+.theme-customized .btn-destructive-action {
+  background-color: var(--color-accent-destructive) !important;
+  color: var(--color-accent-destructive-text) !important;
+  border-color: transparent !important;
+}
+
+/* Selected State Token (Seafoam #8DBFB7 fill, Deep Sea #0D2B45 checkmark/label) */
+.theme-customized .bg-\[\#8DBFB7\],
+.theme-customized .bg-\[\#8dbfb7\],
+.theme-customized .bg-\[\#D8F0E4\],
+.theme-customized .bg-\[\#d8f0e4\],
+.theme-customized .bg-\[\#eef5f0\],
+.theme-customized .bg-emerald-100,
+.theme-customized .token-selected,
+.theme-customized [data-state="checked"],
+.theme-customized [aria-checked="true"] {
+  background-color: var(--color-surface-selected) !important;
+  color: var(--color-surface-selected-text) !important;
+  border-color: var(--color-surface-selected) !important;
+}
+
+/* Surface Highlight Token (Badge/tag/highlight like "Opt-in Module" - Pale Blush #F5D6CA) */
+.theme-customized .badge-highlight,
+.theme-customized .tag-highlight,
+.theme-customized .token-highlight,
+.theme-customized .bg-\[\#F5D6CA\],
+.theme-customized .bg-\[\#f5d6ca\],
+.theme-customized .bg-\[\#fbf0eb\],
+.theme-customized .bg-\[\#fff5f2\],
+.theme-customized .bg-\[\#fff5f0\] {
+  background-color: var(--color-surface-highlight) !important;
+  color: var(--color-surface-highlight-text) !important;
+  border-color: transparent !important;
+}
+
+/* Semester Progress Bar Track and Fill */
+.semester-progress-track {
+  background-color: var(--color-surface-outline-border, #94B6C3) !important;
+}
+.semester-progress-fill {
+  background-color: var(--color-accent-action, #5A7D9A) !important;
+}
+
+/* Reorder Chevron Pill & Control Outlines */
+.reorder-arrows-container,
+.sort-pill-container,
+.control-pill-outline {
+  background-color: var(--color-surface-outline-bg) !important;
+  border: 1px solid var(--color-surface-outline-border) !important;
+  box-shadow: 0 1px 2px rgba(13, 43, 69, 0.04) !important;
+}
+
+.reorder-arrows-container button,
+.sort-pill-container button,
+.control-pill-outline button {
+  color: var(--color-text-heading) !important;
+}
+
+.reorder-arrows-container button:hover:not(:disabled),
+.sort-pill-container button:hover:not(:disabled),
+.control-pill-outline button:hover:not(:disabled) {
+  background-color: var(--color-surface-selected) !important;
+  color: var(--color-surface-selected-text) !important;
+}
+
+.reorder-arrows-container button:disabled,
+.sort-pill-container button:disabled,
+.control-pill-outline button:disabled {
+  color: var(--color-surface-control-disabled) !important;
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+/* Favorited Heart Token (Coral #EBB2A3 everywhere) */
+.heart-favorited,
+svg.lucide-heart.favorited,
+button[title*="Hide"] svg.lucide-heart,
+button[aria-label*="Hide"] svg.lucide-heart,
+button[id^="btn-pin"] svg.lucide-heart,
+.token-heart-fill {
+  fill: var(--color-heart-fill) !important;
+  color: var(--color-heart-fill) !important;
+}
+
+/* Header & footer backgrounds and borders */
+.theme-customized header,
+.theme-customized footer,
+.theme-customized nav {
+  background-color: var(--color-surface-card) !important;
+  border-color: var(--color-surface-outline-border) !important;
+}
+
+/* =========================================================================
+   Nightmare Tab (Brain Dump ONLY - Strict Dark Exception)
+   Deep Sea #0D2B45 bg, Coral #EBB2A3 accent, Salt Air #F4F6F6 text,
+   Pale Blush #F5D6CA body copy.
+   ========================================================================= */
+.theme-customized [data-nightmare="true"],
+.theme-customized .nightmare-dark-exception {
+  background-color: var(--color-surface-dark-bg) !important;
+  border-color: #173b5c !important;
+  color: var(--color-surface-dark-text) !important;
+}
+
+.theme-customized [data-nightmare="true"] h1,
+.theme-customized [data-nightmare="true"] h2,
+.theme-customized [data-nightmare="true"] h3,
+.theme-customized [data-nightmare="true"] h4,
+.theme-customized [data-nightmare="true"] h5,
+.theme-customized [data-nightmare="true"] .text-heading {
+  color: var(--color-surface-dark-text) !important;
+}
+
+.theme-customized [data-nightmare="true"] p,
+.theme-customized [data-nightmare="true"] span:not(.badge),
+.theme-customized [data-nightmare="true"] .text-body-dark {
+  color: var(--color-surface-dark-body) !important;
+}
+
+.theme-customized [data-nightmare="true"] .accent-coral,
+.theme-customized [data-nightmare="true"] .lucide-skull,
+.theme-customized [data-nightmare="true"] .lucide-alert-triangle {
+  color: var(--color-surface-dark-accent) !important;
+}
+
+/* Utility for hiding scrollbar while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom transitions and scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ede4;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4ccb6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b5ac96;
+}

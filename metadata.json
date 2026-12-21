@@ -1,0 +1,6 @@
+{
+  "name": "Gentle Reminder",
+  "description": "A calm focus assistant and to-do companion with gentle reminders and mindful pause checks, designed for wandering minds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
